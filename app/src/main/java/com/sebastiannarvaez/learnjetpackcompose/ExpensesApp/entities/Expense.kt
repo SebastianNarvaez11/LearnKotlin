@@ -1,7 +1,10 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities
+
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.ExpenseCategory
+import java.util.UUID
 
 data class Expense(
-    val id: String = java.util.UUID.randomUUID().toString(),
+    val id: String = UUID.randomUUID().toString(),
     val title: String,
     val amount: Double,
     val isFixed: Boolean = false,

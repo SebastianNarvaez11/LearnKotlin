@@ -21,6 +21,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.AddExpenseDialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.AddWalletDialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.EditExpenseDialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.EditWalletDialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.ExpensesList
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.SelectWalletDialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.TotalAvailable
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components.WalletsList
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Expense
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Wallet
 import com.sebastiannarvaez.learnjetpackcompose.LayoutContainer
 import com.sebastiannarvaez.learnjetpackcompose.ui.theme.LearnJetpackComposeTheme
 
@@ -49,12 +59,42 @@ fun ExpensesHomeScreen() {
 
     val expenses = remember {
         mutableStateListOf(
-            Expense(title = "Mercado", amount = 200000.0, isFixed = true, category = ExpenseCategory.GROCERY_SHOP),
-            Expense(title = "Servicios", amount = 145000.0, isFixed = true,  category = ExpenseCategory.SERVICES),
-            Expense(title = "Gym", amount = 60000.0, isFixed = true, category = ExpenseCategory.GYM),
-            Expense(title = "Peluqueria", amount = 25000.0, isFixed = true,category = ExpenseCategory.BARBER),
-            Expense(title = "Salidas", amount = 100000.0, isFixed = true, category = ExpenseCategory.OUTINGS),
-            Expense(title = "intercomunicadores", amount = 800000.0, isFixed = true, category = ExpenseCategory.SELF_TREATS),
+            Expense(
+                title = "Mercado",
+                amount = 200000.0,
+                isFixed = true,
+                category = ExpenseCategory.GROCERY_SHOP
+            ),
+            Expense(
+                title = "Servicios",
+                amount = 145000.0,
+                isFixed = true,
+                category = ExpenseCategory.SERVICES
+            ),
+            Expense(
+                title = "Gym",
+                amount = 60000.0,
+                isFixed = true,
+                category = ExpenseCategory.GYM
+            ),
+            Expense(
+                title = "Peluqueria",
+                amount = 25000.0,
+                isFixed = true,
+                category = ExpenseCategory.BARBER
+            ),
+            Expense(
+                title = "Salidas",
+                amount = 100000.0,
+                isFixed = true,
+                category = ExpenseCategory.OUTINGS
+            ),
+            Expense(
+                title = "intercomunicadores",
+                amount = 800000.0,
+                isFixed = true,
+                category = ExpenseCategory.SELF_TREATS
+            ),
         )
     }
 

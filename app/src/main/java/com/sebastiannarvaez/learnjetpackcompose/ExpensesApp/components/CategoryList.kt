@@ -1,4 +1,4 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyRow
@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.ExpenseCategory
 
 @Composable
 fun CategoryList(

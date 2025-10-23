@@ -1,4 +1,4 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -19,40 +19,35 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.ExpenseCategory
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Expense
 import com.sebastiannarvaez.learnjetpackcompose.TodoApp.CustomTextInput
-import com.sebastiannarvaez.learnjetpackcompose.TodoApp.Task
 
 @Composable
-fun EditExpenseDialog(
-    selectedExpense: Expense,
+fun AddExpenseDialog(
     onDismissRequest: () -> Unit,
-    onRemoveExpense: (expenseToRemove: Expense) -> Unit,
-    onUpdateExpense: (updatedExpense: Expense) -> Unit,
+    onAddExpense: (newExpense: Expense) -> Unit,
 ) {
-    val context = LocalContext.current
-
-    var title by remember(selectedExpense.id) { mutableStateOf(selectedExpense.title) }
-    var amount by remember(selectedExpense.id) { mutableDoubleStateOf(selectedExpense.amount) }
-    var isFixed by remember(selectedExpense.id) { mutableStateOf(selectedExpense.isFixed) }
-    var category by remember { mutableStateOf(selectedExpense.category) }
+    var title by remember { mutableStateOf("") }
+    var amount by remember { mutableDoubleStateOf(0.0) }
+    var isFixed by remember { mutableStateOf(false) }
+    var category by remember { mutableStateOf(ExpenseCategory.OTHER) }
 
     val isFormValid by remember {
-        derivedStateOf { title.isNotEmpty() && amount > 0.0 }
+        derivedStateOf { title.isNotEmpty() && (amount > 0.0) }
     }
 
-
     Dialog(onDismissRequest = { onDismissRequest() }) {
-        Card() {
+        Card {
             Column(
                 Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.background)
                     .padding(16.dp)
             ) {
-                Text("Edit task", color = MaterialTheme.colorScheme.onBackground)
+                Text("Registrar gasto:", color = MaterialTheme.colorScheme.onBackground)
 
                 CustomTextInput(title, "Add item") { value ->
                     title = value
@@ -74,31 +69,21 @@ fun EditExpenseDialog(
 
                 Button(
                     onClick = {
-                        if (selectedExpense.isPaid) {
-                            showToastBlockActionExpense(context)
-                        } else {
-                            val updatedExpense =
-                                selectedExpense.copy(
-                                    title = title,
-                                    amount = amount,
-                                    isFixed = isFixed,
-                                    category = category
-                                )
-                            onUpdateExpense(updatedExpense)
-                        }
+                        val newExpense =
+                            Expense(
+                                title = title,
+                                amount = amount,
+                                isFixed = isFixed,
+                                category = category
+                            )
+                        onAddExpense(newExpense)
                         onDismissRequest()
+
                     },
                     enabled = isFormValid,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Update")
-                }
-
-                Button(onClick = {
-                    onRemoveExpense(selectedExpense)
-                    onDismissRequest()
-                }) {
-                    Text("Delete")
+                    Text("Add")
                 }
             }
         }

@@ -1,4 +1,4 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Wallet
 
 @Composable
 fun WalletsList(

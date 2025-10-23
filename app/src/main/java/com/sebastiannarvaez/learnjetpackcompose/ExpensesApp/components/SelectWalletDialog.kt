@@ -1,4 +1,4 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Expense
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Wallet
 
 @Composable
 fun SelectWalletDialog(

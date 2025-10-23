@@ -1,4 +1,4 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Expense
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.toCurrency
 
 @Composable
 fun ExpensesList(

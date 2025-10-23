@@ -1,4 +1,4 @@
-package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp
+package com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +13,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.entities.Wallet
+import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.toCurrency
 
 @Composable
 fun WalletCard(wallet: Wallet, onPress: (wallet: Wallet) -> Unit) {
