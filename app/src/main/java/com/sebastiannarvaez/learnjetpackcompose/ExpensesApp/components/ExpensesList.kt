@@ -55,6 +55,22 @@ fun ExpensesList(
             }
         }
 
+        Row {
+            Text(
+                "Total: ${totalExpensesAmount.toCurrency()}",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+
+            Spacer(Modifier.weight(1f))
+
+            Text(
+                "Por pagar: ${totalUnpaidExpensesAmount.toCurrency()}",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(vertical = 6.dp),
@@ -73,20 +89,6 @@ fun ExpensesList(
             }
         }
 
-        Row {
-            Text(
-                "Total: ${totalExpensesAmount.toCurrency()}",
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
 
-            Spacer(Modifier.weight(1f))
-
-            Text(
-                "Por pagar: ${totalUnpaidExpensesAmount.toCurrency()}",
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-        }
     }
 }
