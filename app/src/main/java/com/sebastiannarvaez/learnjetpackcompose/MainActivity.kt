@@ -18,18 +18,48 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.sebastiannarvaez.learnjetpackcompose.ExpensesApp.ExpensesHomeScreen
-import com.sebastiannarvaez.learnjetpackcompose.RetrofitApp.RetrofitAppHome
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.data.local.AppDatabase
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.data.repository.UserRepositoryImp
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.domain.repository.UserRepository
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.domain.usecase.DeleteUserUseCase
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.domain.usecase.GetUserUseCase
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.domain.usecase.SaveUserUseCase
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.domain.usecase.UpdateUserUseCase
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.presentation.login.screens.LoginSimulatorHome
+import com.sebastiannarvaez.learnjetpackcompose.LoginSimulatorApp.presentation.login.viewmodel.LoginSimulatorViewModel
 import com.sebastiannarvaez.learnjetpackcompose.ui.theme.LearnJetpackComposeTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        // --- Crea todas las dependencias manualmente, (esto se ira cuando usemos hilt) ---
+//        val db = AppDatabase.getInstance(this)
+//        val userDao = db.userDao()
+//        val repository: UserRepository = UserRepositoryImp(userDao)
+//        val getUserUseCase = GetUserUseCase(repository)
+//        val saveUserUseCase = SaveUserUseCase(repository)
+//        val updateUserUseCase = UpdateUserUseCase(repository)
+//        val deleteUserUseCase = DeleteUserUseCase(repository)
+//
+//        val loginViewModel =
+//            LoginSimulatorViewModel(
+//                getUserUseCase,
+//                saveUserUseCase,
+//                updateUserUseCase,
+//                deleteUserUseCase
+//            )
+
         setContent {
             LearnJetpackComposeTheme {
                 LayoutContainer {
+                    LoginSimulatorHome()
+//                    LoginSimulatorHome(viewModel = loginViewModel)
 //                    HomeScreen()
-                    ExpensesHomeScreen()
+//                    ExpensesHomeScreen()
 //                    DataStoreHome()
 //                    RetrofitAppHome()
                 }
